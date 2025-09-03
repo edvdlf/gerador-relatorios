@@ -1,0 +1,217 @@
+<div class="surface-section px-0">
+  <div class="grid align-items-center mb-4">
+    <div class="col-12 md:col-6">
+      <h1 class="m-0 text-900 text-xl font-bold">Configuração de URLs</h1>
+      <p class="text-600 mt-1">
+        Configure as conexões com ELR, TaxDocs Monitor 1.0 e 2.0 para extração de XMLs
+      </p>
+    </div>
+    <div class="col-12 md:col-6 flex justify-content-end">
+      <button
+        pButton
+        type="button"
+        label="Nova Configuração"
+        icon="pi pi-plus"
+        class="btn-nova-config"
+        (click)="abrirDialog()">
+      </button>
+    </div>
+  </div>
+
+  <!-- Nova Configuração -->
+  <p-dialog
+    header="Nova Configuração"
+    [(visible)]="exibirDialog"
+    [modal]="true"
+    appendTo="body"
+    [closable]="true"
+    [style]="{width: '800px'}"
+    [draggable]="false"
+    [resizable]="false"
+    styleClass="custom-dialog">
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="sistema">Nome/Sistema:</label>
+        <input id="sistema" type="text" pInputText [(ngModel)]="novaConfig.sistema" />
+      </div>
+
+      <div class="form-field">
+        <label for="tipoDocumento">Tipo de Documento:</label>
+        <p-dropdown
+          [options]="tiposDocumentos"
+          placeholder="Selecione"
+          [(ngModel)]="novaConfig.tipoDocumento"
+          styleClass="w-full"
+          appendTo="body"
+          panelStyleClass="dropdown-elevated">
+        </p-dropdown>
+      </div>
+
+      <div class="form-field col-12">
+        <label for="url">URL:</label>
+        <input id="url" type="text" pInputText [(ngModel)]="novaConfig.url" />
+      </div>
+
+      <div class="form-field">
+        <label for="status">Status:</label>
+        <p-dropdown
+          [options]="statusOptions"
+          placeholder="Selecione"
+          [(ngModel)]="novaConfig.status"
+          styleClass="w-full"
+          appendTo="body"
+          panelStyleClass="dropdown-elevated">
+        </p-dropdown>
+      </div>
+
+      <div class="form-field">
+        <label for="dataCadastro">Data de Cadastro:</label>
+        <span class="readonly-field">{{ novaConfig.dataCadastro | date:'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <button pButton label="Salvar" icon="pi pi-check" class="p-button btn-salvar" (click)="salvarConfig()"></button>
+      <button pButton label="Cancelar" icon="pi pi-times" class="p-button btn-cancelar" (click)="cancelar()"></button>
+    </div>
+  </p-dialog>
+
+  <!-- KPIs -->
+  <div class="w-full px-0 mt-5">
+    <div class="grid">
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-header">
+            <span class="kpi-label">Total de Configurações</span>
+            <span class="kpi-icon"><i class="pi pi-cog"></i></span>
+          </div>
+          <div class="kpi-value">{{ totalConfiguracoes }}</div>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-header">
+            <span class="kpi-label">Configurações Ativas</span>
+            <span class="kpi-icon"><i class="pi pi-check-circle"></i></span>
+          </div>
+          <div class="kpi-value">{{ totalAtivas }}</div>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-green">
+          <div class="kpi-header">
+            <span class="kpi-label">Status Online</span>
+            <span class="kpi-icon"><i class="pi pi-globe"></i></span>
+          </div>
+          <div class="kpi-value">{{ totalOnline }}</div>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-violet">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Downloads</span>
+            <span class="kpi-icon"><i class="pi pi-download"></i></span>
+          </div>
+          <div class="kpi-value">{{ totalDownloads | number }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-confirmDialog
+  styleClass="custom-dialog"
+  icon="pi pi-exclamation-triangle"
+  header="Confirmação"
+  acceptLabel="Excluir"
+  rejectLabel="Cancelar"
+  acceptButtonStyleClass="p-button-danger"
+  rejectButtonStyleClass="p-button-text">
+</p-confirmDialog>
+
+<!-- Tabela -->
+<div class="config-card">
+  <h2 class="title">Configurações de Conexão</h2>
+  <p class="subtitle">
+    Gerencie as configurações de conexão com os sistemas Avalara
+  </p>
+
+  <p-table
+    [value]="configuracoes"
+    [tableStyle]="{ 'min-width': '100%' }"
+    responsiveLayout="scroll"
+    class="styled-table"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nome / Sistema</th>
+        <th>Tipo Documento</th>
+        <th>URL</th>
+        <th>Status</th>
+        <th>Downloads</th>
+        <th>Data de Cadastro</th>
+        <th>Último Teste</th>
+        <th>Ações</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td>
+          <div class="flex flex-col">
+            <span class="font-medium">{{ row.sistema }}</span>
+            <span class="badge" [ngClass]="row.status ? 'badge-success' : 'badge-danger'">
+              {{ row.status ? 'Ativo' : 'Inativo' }}
+            </span>
+          </div>
+        </td>
+
+        <td>
+          <span class="badge"
+            [ngClass]="{
+              'badge-blue': row.tipoDocumento === 'NFe',
+              'badge-green': row.tipoDocumento === 'CTe',
+              'badge-purple': row.tipoDocumento === 'NFSe'
+            }">
+            {{ row.tipoDocumento }}
+          </span>
+        </td>
+
+        <td>
+          <span class="truncate" [title]="row.url">{{ row.url }}</span>
+        </td>
+
+        <td>
+          <span class="status" [ngClass]="row.status ? 'online' : 'error'">
+            <i class="pi" [ngClass]="{ 'pi-check-circle': row.status, 'pi-times-circle': !row.status }"></i>
+            {{ row.status ? 'Online' : 'Erro' }}
+          </span>
+        </td>
+
+        <td><span class="font-semibold">{{ row.numDownloads | number }}</span></td>
+        <td>{{ row.dataCadastro | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ row.ultimaExecucao | date: 'dd/MM/yyyy' }}</td>
+
+        <td>
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-text p-button-sm text-blue-500"
+            (click)="editarConfiguracoes(row)">
+          </button>
+
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-text p-button-sm text-red-500"
+            (click)="confirmarExclusao(row)">
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,222 @@
+<div class="surface-section px-0">
+  <!-- Header -->
+  <div class="grid align-items-center mb-3">
+    <div class="col-12 md:col-6">
+      <h1 class="m-0 text-900">Dashboard</h1>
+    </div>
+    <div class="col-12 md:col-6 flex justify-content-end">
+      <p-breadcrumb
+        [model]="[{ label: 'Home', routerLink: '/' }, { label: 'Dashboard' }]"
+      ></p-breadcrumb>
+    </div>
+  </div>
+
+  <div class="w-full px-0">
+    <!-- KPIs -->
+    <div class="grid">
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-header">
+            <span class="kpi-label">Total de Relatórios</span>
+            <span class="kpi-icon"><i class="pi pi-file"></i></span>
+          </div>
+          <div class="kpi-value">1.247</div>
+          <div class="kpi-delta positive">
+            <i class="pi pi-arrow-up-right"></i> +12% vs último mês
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-header">
+            <span class="kpi-label">Tickets Ativos</span>
+            <span class="kpi-icon"><i class="pi pi-clock"></i></span>
+          </div>
+          <div class="kpi-value">23</div>
+          <div class="kpi-delta neutral">
+            <i class="pi pi-minus"></i> +3% vs último mês
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-green">
+          <div class="kpi-header">
+            <span class="kpi-label">Concluídos Hoje</span>
+            <span class="kpi-icon"><i class="pi pi-check-circle"></i></span>
+          </div>
+          <div class="kpi-value">89</div>
+          <div class="kpi-delta positive">
+            <i class="pi pi-arrow-up-right"></i> +18% vs último mês
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-3">
+        <div class="kpi-card kpi-violet">
+          <div class="kpi-header">
+            <span class="kpi-label">Tempo Médio de Processamento</span>
+            <span class="kpi-icon"><i class="pi pi-chart-line"></i></span>
+          </div>
+          <div class="kpi-value">2.4 min</div>
+          <div class="kpi-delta negative">
+            <i class="pi pi-arrow-down-right"></i> -15% vs último mês
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quadro inferior -->
+    <div class="grid">
+      <div class="col-12">
+        <div class="surface-card border-round p-3 mt-3 dashboard-panel">
+          <div class="grid">
+            <div class="col-12 md:col-8">
+              <div
+                class="surface-card shadow-1 p-3 border-round mb-3 vetorit-card"
+              >
+                <div class="col-12 lg:col-8">
+                  <div class="panel-title">Atividade Recente</div>
+                  <ul class="activity-list">
+                    <li *ngFor="let a of atividades" class="activity-item">
+                      <div class="dot"></div>
+                      <div class="activity-content">
+                        <div class="row-1">
+                          <span class="title">{{ a.titulo }}</span>
+                          <p-tag
+                            [severity]="tagSeverity(a.status)"
+                            [value]="a.status"
+                          ></p-tag>
+                        </div>
+                        <div class="row-2">
+                          <span class="desc">{{ a.descricao }}</span>
+                          <span class="time">{{ a.tempo }}</span>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 md:col-4">
+              <div
+                class="surface-card shadow-1 p-3 border-round mb-3 vetorit-card"
+              >
+                
+
+                <div class="acoes-rapidas">
+  <h3>Ações Rápidas</h3>
+  <p class="descricao">Ações rápidas para começar</p>
+
+  <div class="acao-card azul" (click)="novaSolicitacao()">
+    <div class="icone">
+      <i class="pi pi-plus"></i>
+    </div>
+    <div class="texto">
+      <h4>Novo Relatório</h4>
+      <p>Criar nova solicitação de relatório</p>
+    </div>
+    <i class="pi pi-angle-right seta"></i>
+  </div>
+
+  <div class="acao-card verde" (click)="verTickets()">
+    <div class="icone">
+      <i class="pi pi-list"></i>
+    </div>
+    <div class="texto">
+      <h4>Ver Tickets</h4>
+      <p>Acompanhar tickets em andamento</p>
+    </div>
+    <i class="pi pi-angle-right seta"></i>
+  </div>
+
+  <div class="acao-card roxo" (click)="gerenciarTemplates()">
+    <div class="icone">
+      <i class="pi pi-sliders-h"></i>
+    </div>
+    <div class="texto">
+      <h4>Gerenciar Templates</h4>
+      <p>Gerenciar templates de relatórios</p>
+    </div>
+    <i class="pi pi-angle-right seta"></i>
+  </div>
+</div>
+
+              </div>
+            </div>
+            <!--div class="col-12 md:col-4">
+              <div
+                class="surface-card shadow-1 p-3 border-round mb-3 vetorit-card"
+              >
+                <div class="col-12 lg:col-4">
+
+                  <p-card header="Status do Sistema">
+                    <div class="status-row">
+                      <span>API Principal</span>
+                      <span class="status ok">{{ statusSistema.api }}</span>
+                    </div>
+                    <div class="status-row">
+                      <span>Processamento</span>
+                      <span class="status ok">{{
+                        statusSistema.processamento
+                      }}</span>
+                    </div>
+                    <div class="status-row">
+                      <span>Banco de Dados</span>
+                      <span class="status ok">{{ statusSistema.banco }}</span>
+                    </div>
+
+                    <p-divider></p-divider>
+
+                    <div class="meter">
+                      <div class="label">Uso de CPU</div>
+                      <p-progressBar
+                        [value]="statusSistema.cpu"
+                      ></p-progressBar>
+                      <div class="value">{{ statusSistema.cpu }}%</div>
+                    </div>
+
+                    <div class="meter">
+                      <div class="label">Uso de Memória</div>
+                      <p-progressBar
+                        [value]="statusSistema.memoria"
+                      ></p-progressBar>
+                      <div class="value">{{ statusSistema.memoria }}%</div>
+                    </div>
+                  </p-card>
+                </div>
+              </div>
+            </!--div-->
+            <div class="col-12 md:col-12">
+  <div class="surface-card shadow-1 p-3 border-round mb-3 vetorit-card">
+    <p-card header="Uso de Recursos (Histórico)">
+      <p-chart
+        type="line"
+        [data]="recursosData"
+        [options]="recursosOptions"
+        style="width:100%; max-width: 1000px; height: 320px; margin: 0 auto;">
+      </p-chart>
+    </p-card>
+  </div>
+</div>
+
+<div class="col-12 md:col-12">
+  <div class="surface-card shadow-1 p-3 border-round mb-3 vetorit-card">
+    <p-card header="Saúde de Serviços (OK vs Não OK)">
+      <p-chart
+        type="bar"
+        [data]="saudeData"
+        [options]="saudeOptions"
+        style="width:100%; max-width: 1000px; height: 320px; margin: 0 auto;">
+      </p-chart>
+    </p-card>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

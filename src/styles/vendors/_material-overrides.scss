@@ -1,0 +1,49 @@
+/* ==============================
+   VetorIT - Overrides Angular Material
+   ============================== */
+
+.vt-field {
+  // Espaço para o label não ficar colado
+  .mat-form-field-label {
+    top: -0.6em !important;
+    font-weight: 500;
+    color: var(--vt-gray-700); // cor tokenizada
+  }
+
+  // Bordas arredondadas modernas
+  .mat-form-field-outline {
+    border-radius: 0.75rem; // 12px arredondado
+  }
+
+  // Estado hover/focus
+  .mat-form-field-outline-start,
+  .mat-form-field-outline-end {
+    border-color: var(--vt-gray-300);
+  }
+
+  .mat-form-field.mat-focused .mat-form-field-outline-thick {
+    border-color: var(--vt-orange) !important;
+  }
+
+  // Input & textarea
+  .mat-input-element {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.75rem;
+    color: var(--vt-gray-900);
+  }
+
+  textarea.mat-input-element {
+    line-height: 1.4;
+  }
+}
+
+// Select dropdown (mat-select-panel)
+.mat-select-panel {
+  border-radius: 0.75rem !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+// Datepicker popup
+.mat-datepicker-content {
+  border-radius: 0.75rem !important;
+}

@@ -1,0 +1,102 @@
+/* ============================================
+   VetorIT — Form Fields (consolidado)
+   ============================================ */
+
+/* Tokens (fallbacks; use os seus se já existem) */
+:root {
+  --vt-orange: #E1742E;
+  --vt-orange-05: rgba(225,116,46,.05);
+  --vt-orange-25: rgba(225,116,46,.25);
+  --surface-border: #E5E7EB;
+}
+
+/* Defaults globais */
+$field-height-default: 2.0rem;
+$field-font-size-default: 0.80rem; // ~12.8px
+$field-radius-default: 6px;
+$field-padding-x-default: 0.60rem;
+$field-padding-y-default: 0.25rem;
+$field-transition-speed: 0.2s;
+
+/* ---------- MIXIN PRINCIPAL ---------- */
+@mixin vetorit-field(
+  $height: $field-height-default,
+  $font-size: $field-font-size-default,
+  $radius: $field-radius-default,
+  $px: $field-padding-x-default,
+  $py: $field-padding-y-default
+) {
+  height: $height;
+  font-size: $font-size;
+  line-height: 1.3;
+  padding: $py $px;
+  border-radius: $radius;
+  border: 1px solid var(--surface-border);
+  transition: all $field-transition-speed ease;
+
+  &:hover {
+    border-color: var(--vt-orange);
+    background-color: var(--vt-orange-05);
+  }
+
+  &:focus,
+  &:active {
+    outline: none;
+    border-color: var(--vt-orange);
+    box-shadow: 0 0 0 2px var(--vt-orange-25);
+  }
+}
+
+/* ---------- UTILITÁRIAS ---------- */
+.vt-field { @include vetorit-field(); }                       /* campo compacto padrão */
+.vt-field--xs { @include vetorit-field(1.8rem, 0.78rem, 6px, 0.55rem, 0.22rem); }
+.vt-field--icon { @include vetorit-field($px: 2rem); }        /* mais espaço p/ ícone */
+
+/* Textarea grande (não achatar descrição) */
+.vt-textarea {
+  font-size: $field-font-size-default;
+  line-height: 1.4;
+  min-height: 6.5rem;              /* ajuste conforme seu layout */
+  padding: 0.5rem 0.75rem;
+  border-radius: $field-radius-default;
+  border: 1px solid var(--surface-border);
+  transition: all $field-transition-speed ease;
+
+  &:hover { border-color: var(--vt-orange); background-color: var(--vt-orange-05); }
+  &:focus { outline: none; border-color: var(--vt-orange); box-shadow: 0 0 0 2px var(--vt-orange-25); }
+}
+
+/* ---------- APLICAÇÃO GLOBAL ---------- */
+/* Inputs nativos (exceto checkbox/radio) + PrimeNG inputtext */
+input:not([type="checkbox"]):not([type="radio"]),
+.p-inputtext {
+  @include vetorit-field();
+}
+
+/* Select (PrimeNG p-select) */
+.p-select {
+  @include vetorit-field();
+
+  .p-select-label {
+    line-height: $field-height-default;          /* centraliza o texto */
+    padding: 0 $field-padding-x-default;
+    font-size: inherit;
+  }
+}
+
+/* Datepicker (PrimeNG p-calendar) */
+.p-calendar {
+  .p-inputtext { @include vetorit-field(); }
+
+  &:hover .p-inputtext {
+    border-color: var(--vt-orange);
+    background-color: var(--vt-orange-05);
+  }
+}
+/* p-select em foco / com painel aberto */
+.p-select:not(.p-disabled).p-focus,
+.p-select:not(.p-disabled):focus-within,
+.p-select:not(.p-disabled)[aria-expanded="true"] {
+  border-color: var(--vt-orange) !important;
+  box-shadow: 0 0 0 2px var(--vt-orange-25) !important;
+}

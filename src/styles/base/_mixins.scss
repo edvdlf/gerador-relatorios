@@ -1,0 +1,17 @@
+/* ============================
+   Mixins de Gradientes VetorIt
+   ============================ */
+
+@mixin gradient-card($color1, $color2) {
+  background: linear-gradient(135deg, $color1 0%, $color2 100%);
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+}

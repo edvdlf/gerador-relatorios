@@ -1,0 +1,11 @@
+<div class="grid gap-3 md:grid-cols-3 lg:grid-cols-6">
+    <p-card *ngFor="let k of items">
+      <div class="text-sm text-color-secondary">{{k.label}}</div>
+      <div class="text-3xl font-semibold mt-2">{{k.value}}</div>
+    </p-card>
+  </div>
+
+  <div class="flex gap-2 mt-3">
+    <button pButton type="button" label="Relatório de Performance" (click)="performance.emit()"></button>
+    <button pButton type="button" label="Exportar Dados" severity="warning" (click)="export.emit()"></button>
+  </div>

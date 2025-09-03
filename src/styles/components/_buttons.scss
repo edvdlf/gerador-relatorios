@@ -1,0 +1,43 @@
+
+/* Base: pill laranja com ícone + texto (desktop) */
+.btn-nova-config {
+  background-color: #ff6600 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+
+
+.vt-btn-orange.p-button {
+  background-color: #ff6600 !important;
+  border-color: var(--vt-orange);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;         /* pill */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;                   /* espaço ícone/label */
+}
+
+.vt-btn-orange.p-button:enabled:hover { filter: brightness(0.95); }
+.vt-btn-orange.p-button:enabled:active { filter: brightness(0.9); }
+
+/* Responsivo: vira apenas ícone em telas pequenas */
+@media (max-width: 640px) {
+  .vt-btn-novo-tipo.p-button {
+    padding: 0.5rem;             /* padding compacto */
+    width: 2.25rem;              /* botão “redondo” */
+    height: 2.25rem;
+    border-radius: 9999px;
+  }
+  .vt-btn-novo-tipo .p-button-label { display: none; }  /* esconde o texto */
+  .vt-btn-novo-tipo .p-button-icon  { margin: 0; }      /* centraliza o ícone */
+}

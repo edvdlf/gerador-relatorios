@@ -1,0 +1,10 @@
+.main { grid-area: main; padding: 18px 24px; }
+.breadcrumb {
+  font-size:13px; color:#64748b; margin-bottom:14px;
+}
+.breadcrumb a { color: var(--vt-orange); text-decoration:none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+.page-title {
+  font-size:18px; font-weight:700; letter-spacing:.2px; margin: 6px 0 18px;
+}

@@ -1,0 +1,6 @@
+.footer {
+  grid-area: footer;
+  background:#fff; border-top:1px solid var(--vt-border);
+  font-size:12px; color:#64748b; padding:10px 20px;
+}
+.footer .heart { color: var(--vt-orange); }

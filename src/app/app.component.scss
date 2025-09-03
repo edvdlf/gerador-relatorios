@@ -1,0 +1,8 @@
+/* deixa o botão ghost no topbar com a cara VetorIt mesmo sem PrimeNG */
+button.p-button.p-button-text {
+  background: transparent; border: 0; padding: 8px; cursor: pointer;
+}
+button.p-button.p-button-text:hover {
+  background: rgba(225,117,46,.10);
+}
+.pi{ font-size: 1rem; }

@@ -1,0 +1,113 @@
+<div class="vetorit-card">
+  <div>
+    <p-table
+      [value]="itens"
+      [loading]="loading"
+      dataKey="id"
+      [tableStyle]="{ 'min-width': '800px' }"
+      styleClass="p-datatable-sm"
+    >
+      <ng-template pTemplate="caption">
+        <div class="flex justify-between items-center">
+          <div>
+            <div class="font-semibold text-lg">Tipos de documentos configurados</div>
+            <div class="text-color-secondary text-sm">
+              Gerencie os tipos de documentos fiscais eletrônicos e seus schemas XSD.
+            </div>
+          </div>
+          <button
+            pButton
+            label="Recarregar"
+            icon="pi pi-refresh"
+            (click)="carregarSolicitacoes()"
+          ></button>
+
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Nome </th>
+          <th class="w-24 text-center">Versão</th>
+          <th class="w-36 text-right">Registros</th>
+          <th class="w-72">Descrição</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>
+            <div class="font-medium">{{ row.titulo }}</div>
+            <div class="text-sm text-color-secondary">
+              Tipo: {{ row.tipo }} {{ row.versao }}
+              <ng-container *ngIf="row.status === 'PROCESSANDO'">
+                &nbsp;•&nbsp;Progresso:
+              </ng-container>
+            </div>
+
+            <!-- Barra de progresso quando PROCESSANDO -->
+            <p-progressBar
+              *ngIf="row.status === 'PROCESSANDO'"
+              [value]="row.progresso || 0"
+              [showValue]="true"
+              styleClass="mt-2"
+            ></p-progressBar>
+          </td>
+
+          <td class="text-center">
+            <p-tag
+              [severity]="statusSeverity(row.status)"
+              [value]="
+                row.status === 'CONCLUIDO'
+                  ? 'Concluído'
+                  : row.status === 'PROCESSANDO'
+                  ? 'Processando'
+                  : 'Pendente'
+              "
+              rounded
+            ></p-tag>
+          </td>
+
+          <td class="text-right">{{ row.registros | number }}</td>
+
+          <td>{{ row.dataHora }}</td>
+
+          <td>
+            <div class="flex gap-2">
+              <button
+                *ngIf="row.status === 'CONCLUIDO'"
+                pButton
+                icon="pi pi-eye"
+                label="Visualizar"
+                class="p-button-text"
+                (click)="visualizar(row)"
+              ></button>
+              <button
+                *ngIf="row.status === 'CONCLUIDO'"
+                pButton
+                icon="pi pi-download"
+                label="Download"
+                class="p-button-text"
+                (click)="download(row)"
+              ></button>
+              <button
+                pButton
+                icon="pi pi-trash"
+                class="p-button-text p-button-danger"
+                [pTooltip]="'Remover'"
+                tooltipPosition="top"
+                (click)="excluir(row)"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5">Nenhuma solicitação encontrada.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

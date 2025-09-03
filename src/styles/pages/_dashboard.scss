@@ -1,0 +1,315 @@
+/* ===========================
+   Dashboard (cards + painel)
+   =========================== */
+
+/* Tokens básicos (ajuste conforme seu tema) */
+:root {
+  --surface-card: #fff;
+  --surface-border: #eceff3;
+  --text-900: #0f172a;
+  --text-700: #374151;
+  --text-500: #6b7280;
+  --ok-bg: #e8f9ef;
+  --ok-fg: #0f7a3a;
+  --warn-bg: #fff6e6;
+  --warn-fg: #9a6100;
+  --danger-bg: #feecec;
+  --danger-fg: #a31515;
+}
+
+/* ----------
+   KPIs
+---------- */
+.kpi-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  row-gap: 10px;
+  transition: box-shadow .2s ease, transform .04s ease;
+
+  &:hover { box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+
+  .kpi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .kpi-label {
+      font-weight: 600;
+      color: var(--text-700);
+    }
+
+    .kpi-icon i {
+      font-size: 1.25rem;
+      opacity: .9;
+    }
+  }
+
+  .kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-900);
+    line-height: 1;
+  }
+
+  .kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: .25rem .5rem;
+
+    &.positive { background: #ecfdf5; color: #047857; }
+    &.neutral  { background: #eef2ff; color: #4338ca; }
+    &.negative { background: #fef2f2; color: #b91c1c; }
+  }
+}
+
+/* Paletas por card (opcionais) */
+.kpi-blue   { border-color: #e6efff; }
+.kpi-amber  { border-color: #ffeccd; }
+.kpi-green  { border-color: #dcfce7; }
+.kpi-violet { border-color: #ece9ff; }
+
+/* -----------------------
+   Card inferior (painel)
+------------------------ */
+.dashboard-panel {
+  border: 1px solid var(--surface-border);
+
+  .panel-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-900);
+    margin-bottom: .75rem;
+  }
+
+  /* Lista de atividades */
+  .activity-list {
+    list-style: none;
+    margin: 0; padding: 0;
+
+    .activity-item {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      column-gap: .75rem;
+      align-items: start;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--surface-border);
+
+      &:last-child { border-bottom: 0; }
+
+      .dot {
+        width: 10px; height: 10px; border-radius: 50%;
+        background: #22c55e; /* padrão */
+        margin-top: .45rem;
+      }
+
+      .activity-content {
+        .row-1 {
+          display: flex;
+          align-items: center;
+          gap: .5rem;
+
+          .title {
+            font-weight: 600;
+            color: var(--text-900);
+          }
+
+          p-tag, .p-tag {
+            text-transform: none;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: .1rem .5rem;
+          }
+        }
+
+        .row-2 {
+          margin-top: .2rem;
+          display: flex;
+          gap: .5rem;
+          flex-wrap: wrap;
+
+          .desc { color: var(--text-700); }
+          .time { color: var(--text-500); }
+        }
+      }
+    }
+  }
+
+  /* Ações rápidas */
+  .quick-actions {
+    .p-card-body { padding-top: .5rem; }
+
+    .action {
+      display: grid;
+      grid-template-columns: 28px 1fr 16px;
+      gap: .75rem;
+      align-items: center;
+      padding: .6rem .25rem;
+      border-bottom: 1px solid var(--surface-border);
+      cursor: pointer;
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+
+      &:last-child { border-bottom: 0; }
+      &:hover { background: rgba(0,0,0,.03); }
+
+      .pi { font-size: 1.1rem; }
+      .text {
+        .label { font-weight: 600; color: var(--text-900); }
+        .sub   { font-size: .85rem; color: var(--text-500); }
+      }
+      .trailing { opacity: .5; }
+    }
+  }
+
+  /* Status do sistema */
+  .status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .2rem 0;
+
+    .status.ok {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      padding: .1rem .5rem;
+      border-radius: .4rem;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .status.warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+    .status.down {
+      background: var(--danger-bg);
+      color: var(--danger-fg);
+    }
+  }
+
+  /* Métricas com progressbar */
+  .meter {
+    margin-top: .75rem;
+
+    .label {
+      font-size: .85rem;
+      color: var(--text-500);
+      margin-bottom: .25rem;
+    }
+    .value {
+      text-align: right;
+      font-size: .85rem;
+      color: var(--text-500);
+      margin-top: .25rem;
+    }
+
+    .p-progressbar {
+      height: .6rem;
+      border-radius: 999px;
+
+      .p-progressbar-value { border-radius: 999px; }
+    }
+  }
+}
+
+/* -----------------------
+   PrimeNG pequenos ajustes
+------------------------ */
+.p-card .p-card-header { font-weight: 700; color: var(--text-900); }
+.p-card .p-card-content { padding-top: .25rem; }
+
+/* -----------------------
+   Responsividade
+------------------------ */
+@media (max-width: 991px) { /* < lg */
+  .kpi-card .kpi-value { font-size: 1.75rem; }
+}
+
+@media (max-width: 575px) { /* < sm */
+  .kpi-card { padding: 14px; }
+  .dashboard-panel .activity-item { grid-template-columns: 12px 1fr; }
+}
+
+.acoes-rapidas {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .descricao {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+
+  .acao-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    border-radius: 0.6rem;
+    color: #fff;
+    margin-bottom: 0.7rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+
+    .icone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 0.4rem;
+      background: rgba(255,255,255,0.2);
+      margin-right: 0.8rem;
+
+      i {
+        font-size: 1.2rem;
+      }
+    }
+
+    .texto {
+      flex: 1;
+
+      h4 {
+        font-size: 0.95rem;
+        margin: 0;
+        font-weight: 600;
+      }
+
+      p {
+        font-size: 0.8rem;
+        margin: 0;
+        opacity: 0.9;
+      }
+    }
+
+    .seta {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+  }
+
+  // cores diferentes
+  .azul   { background: #2563eb; }
+  .verde  { background: #16a34a; }
+  .roxo   { background: #9333ea; }
+}
+

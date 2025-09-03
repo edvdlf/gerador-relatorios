@@ -1,0 +1,47 @@
+<div class="grid">
+  <!-- Cabeçalho -->
+  <div class="col-12">
+    <div
+      class="vetorit-card header-band flex align-items-center justify-content-between"
+    >
+      <div class="text-group">
+        <h2 class="title">Tipos de Documento</h2>
+        <p class="subtitle">
+          Configure e gerencie os tipos de documentos fiscais eletrônicos
+          suportados
+        </p>
+      </div>
+      <p-button
+        label="Novo Tipo"
+        class="vt-btn-orange vt-btn-novo-tipo"
+        icon="pi pi-plus"
+        pTooltip="Novo Tipo"
+        tooltipPosition="top"
+        (click)="novo=true"
+
+      />
+
+
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="col-12">
+    <app-tipos-documento-kpis></app-tipos-documento-kpis>
+  </div>
+
+  <!-- Tabela -->
+  <div class="col-12">
+    <app-tipos-documento-table></app-tipos-documento-table>
+  </div>
+<div>
+  <app-tipos-documento-forms
+  (visible)="novo"
+  header="Novo Tipo de Documento"
+  submitLabel="Criar"
+  (save)="criar($event)"
+  (cancel)="novo = false"
+/>
+</div>
+
+</div>

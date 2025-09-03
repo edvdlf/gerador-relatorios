@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+::ng-deep .p-breadcrumb {
+  background: transparent;
+  border: 0;
+  padding: 0;
+
+  .p-breadcrumb-list {
+    gap: .25rem;
+  }
+
+  .p-menuitem-link {
+    padding: .25rem .5rem;
+  }
+}

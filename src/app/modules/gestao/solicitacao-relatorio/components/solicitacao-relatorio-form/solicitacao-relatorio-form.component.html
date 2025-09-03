@@ -1,0 +1,125 @@
+<div class="vetorit-card">
+  <h3 class="mb-3 flex align-items-center gap-2">
+    <i class="pi pi-file-import text-vt-orange"></i>
+    Novas Solicitações
+  </h3>
+
+  <form [formGroup]="form">
+    <div class="formgrid grid">
+      <div class="formgrid grid">
+      <!-- Nome do relatório -->
+      <div class="field col-12 md:col-3">
+        <label for="nomeRelatorio">Nome do relatório:</label>
+        <input
+          id="nomeRelatorio"
+          pTooltip="Defina um nome para o relatório. Exemplo: Relatorio NFe Janeiro 2024"
+          tooltipPosition="top"
+          appendTo="body"
+          type="text"
+          formControlName="nomeRelatorio"
+          placeholder="Nome do relatorio"
+          class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full"
+        />
+      </div>
+
+      <!-- Tipo de documento -->
+      <div class="field col-12 md:col-3">
+        <label for="tipoDocumento">Tipos de documento:</label>
+        <p-select
+          id="tipoDocumento"
+          class="w-full"
+          [options]="tiposDocumento"
+          formControlName="tipoDocumento"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Selecione o tipo"
+          pTooltip="Defina um tipo de documento"
+          tooltipPosition="top"
+        ></p-select>
+      </div>
+
+      <!-- Template -->
+      <div class="field col-12 md:col-3">
+        <label for="template">Template:</label>
+        <p-select
+          id="template"
+          class="w-full"
+          [options]="templates"
+          formControlName="template"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Selecione o template"
+        ></p-select>
+      </div>
+
+      <!-- Fonte de dados -->
+      <div class="field col-12 md:col-3">
+        <label for="fonteDados">Fonte de dados:</label>
+        <p-select
+          id="fonteDados"
+          class="w-full"
+          [options]="fontesDados"
+          formControlName="fonteDados"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Selecione a fonte"
+        ></p-select>
+      </div>
+
+      <!-- Descrição -->
+      <div class="field col-12">
+        <label for="descricao">Descrição:</label>
+        <textarea
+          id="descricao"
+          rows="2"
+          formControlName="descricao"
+          class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full"
+        ></textarea>
+      </div>
+
+      <!-- CNPJs -->
+      <div class="field col-12">
+        <label for="cnpjs">CNPJs:</label>
+        <textarea
+          id="cnpjs"
+          rows="2"
+          formControlName="cnpjs"
+          class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full"
+        ></textarea>
+      </div>
+
+      <!-- Datas -->
+
+      <div class="field col-12 md:col-6">
+        <label for="dataInicial">Data inicial*:</label>
+        <p-calendar
+          id="dataInicial"
+          [locale]="ptBR"
+          dateFormat="dd/mm/yy"
+          formControlName="dataInicial"
+          [showIcon]="true"
+          inputId="dataInicialInput"
+          [showOnFocus]="false"
+          class="w-full"
+        >
+        </p-calendar>
+      </div>
+
+      <div class="field col-12 md:col-6">
+        <label for="dataFinal">Data final*:</label>
+        <p-calendar
+          id="dataFinal"
+          [locale]="ptBR"
+          dateFormat="dd/mm/yy"
+          formControlName="dataFinal"
+          [showIcon]="true"
+          inputId="dataFinalInput"
+          [showOnFocus]="false"
+          class="w-full"
+        >
+        </p-calendar>
+      </div>
+    </div>
+    </div>
+  </form>
+</div>

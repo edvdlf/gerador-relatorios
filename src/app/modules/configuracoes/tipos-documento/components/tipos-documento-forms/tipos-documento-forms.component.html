@@ -1,0 +1,100 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="true"
+  [style]="{ width: '520px', maxWidth: '95vw' }"
+  [contentStyle]="{ padding: '0' }"
+  [breakpoints]="{ '960px': '520px', '640px': '95vw' }"
+  [header]="header"
+  (onHide)="onCancel()"
+>
+  <form class="p-3" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <!-- Nome -->
+    <div class="field mb-3">
+      <p-floatLabel>
+        <input
+          pInputText
+          id="nome"
+          formControlName="nome"
+          placeholder="Ex: NFe v4.00"
+          class="w-full"
+        />
+        <label for="nome">Nome *</label>
+      </p-floatLabel>
+      <!--small class="p-error" *ngIf="(f.nome.touched || submitted()) && f.nome.errors">
+        O nome é obrigatório (máx. 50).
+      </!--small-->
+    </div>
+
+    <!-- Versão -->
+    <div class="field mb-3">
+      <p-floatLabel>
+        <input
+          pInputText
+          id="versao"
+          formControlName="versao"
+          placeholder="Ex: 4.00"
+          class="w-full"
+        />
+        <label for="versao">Versão *</label>
+      </p-floatLabel>
+      <!--small class="p-error" *ngIf="(f.versao.touched || submitted()) && f.versao.errors">
+        A versão é obrigatória (máx. 10).
+      </!--small-->
+    </div>
+
+    <!-- Descrição -->
+    <div class="field mb-3">
+      <p-floatLabel>
+        <textarea
+          pInputTextarea
+          id="descricao"
+          formControlName="descricao"
+          rows="4"
+          placeholder="Descreva o tipo de documento..."
+          class="w-full"
+        ></textarea>
+        <label for="descricao">Descrição</label>
+      </p-floatLabel>
+    </div>
+
+    <!-- Caminho do Schema XSD -->
+    <div class="field mb-3">
+      <p-floatLabel>
+        <input
+          pInputText
+          id="xsdPath"
+          formControlName="xsdPath"
+          placeholder="Ex: /schemas/nfe_v4.00.xsd"
+          class="w-full"
+        />
+        <label for="xsdPath">Caminho do Schema XSD *</label>
+      </p-floatLabel>
+      <!--small class="p-error" *ngIf="(f.xsdPath.touched || submitted()) && f.xsdPath.errors">
+        O caminho do XSD é obrigatório.
+      </!--small-->
+    </div>
+
+    <!-- Ativo -->
+    <div class="flex align-items-center gap-2 mb-3">
+      <p-inputSwitch inputId="ativo" formControlName="ativo"></p-inputSwitch>
+      <label for="ativo">Ativo</label>
+    </div>
+
+    <!-- Footer -->
+    <div class="flex justify-content-end gap-2 mt-3 p-3 pt-0">
+      <button type="button" pButton label="Cancelar" class="p-button-text" (click)="onCancel()"></button>
+      <button
+        type="submit"
+        pButton
+        [label]="submitLabel"
+        [disabled]="loading"
+        [loading]="loading"
+        class="p-button-rounded"
+      ></button>
+    </div>
+  </form>
+</p-dialog>

@@ -1,0 +1,98 @@
+<div class="layout" [class.collapsed]="collapsed">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" role="navigation" aria-label="Main">
+    <div class="logo">
+      <!-- expandida -->
+      <div class="logo-full">
+        <img src="img/avalara-logo-1.png" alt="Vetor IT" class="logo-icon" />
+        <span class="brand">Gerador<span class="brand-accent"> Relatórios</span></span>
+      </div>
+
+      <!-- compacta -->
+      <div class="logo-compact">
+        <img src="img/avalara-logo-1.png" alt="Vetor IT" class="logo-icon-compact" />
+      </div>
+    </div>
+
+    <ul class="nav">
+      <li *ngFor="let item of items; trackBy: trackById">
+        <!-- Seção -->
+        <div class="nav-section"
+             *ngIf="!item.route && !item.icon && !item.externalUrl && !item.children">
+          {{ item.label }}
+        </div>
+
+        <!-- Com submenu -->
+        <ng-container *ngIf="item.children?.length; else singleItem">
+          <a (click)="toggleSection(item.id)"
+             [attr.aria-expanded]="open()[item.id]" class="has-children">
+            <i class="{{ item.icon }}"></i><span class="label">{{ item.label }}</span>
+            <i class="pi pi-chevron-down ml-auto"></i>
+          </a>
+          <ul class="submenu" *ngIf="open()[item.id]">
+            <li *ngFor="let sub of item.children; trackBy: trackById">
+              <a *ngIf="sub.route" [routerLink]="sub.route" routerLinkActive="active-sub">{{ sub.label }}</a>
+              <a *ngIf="!sub.route && sub.externalUrl" [href]="sub.externalUrl" target="_blank" rel="noopener">{{ sub.label }}</a>
+            </li>
+          </ul>
+        </ng-container>
+
+        <!-- Item simples -->
+        <ng-template #singleItem>
+          <a *ngIf="item.route"
+             [routerLink]="item.route"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">
+            <i class="{{ item.icon }}"></i><span class="label">{{ item.label }}</span>
+            <span class="badge" *ngIf="item.badge">{{ item.badge }}</span>
+          </a>
+          <a *ngIf="!item.route && item.externalUrl" [href]="item.externalUrl" target="_blank" rel="noopener">
+            <i class="{{ item.icon }}"></i><span class="label">{{ item.label }}</span>
+          </a>
+        </ng-template>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="content">
+    <header class="app-header shadow-soft">
+      <!-- lado esquerdo: botão de recolher -->
+      <div class="left">
+        <button pButton class="p-button-text menu-toggle"
+                (click)="toggle()" aria-label="Alternar menu"
+                [attr.aria-expanded]="!collapsed">
+          <i [ngClass]="collapsed ? 'pi pi-angle-double-right' : 'pi pi-angle-double-left'"></i>
+        </button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- lado direito: sininho + Avalara -->
+      <div class="right">
+        <button class="icon-btn" aria-label="Notificações">
+          <i class="pi pi-bell"></i>
+        </button>
+
+        
+        <a class="partner-badge"
+           href="#" target="_blank" rel="noopener"
+           aria-label="Abrir site da Avalara">
+         <img src="img/avalara-logo-2.png" alt="Avalara" class="avalara-logo"/>
+            <span class="partner-caption hide-sm" style="color: green; font-weight: bold;">Online</span>
+
+        </a>
+      </div>
+    </header>
+
+     <section class="app-breadcrumb px-3 py-2">
+  <app-breadcrumb></app-breadcrumb>
+</section>
+
+    <main class="page">
+      <router-outlet />
+    </main>
+
+    <app-footer></app-footer>
+  </div>
+</div>

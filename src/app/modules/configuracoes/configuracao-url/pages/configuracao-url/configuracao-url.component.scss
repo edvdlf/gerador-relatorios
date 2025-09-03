@@ -1,0 +1,368 @@
+/* Botão Nova Configuração */
+.btn-nova-config {
+  background-color: #ff6600 !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.btn-nova-config .pi {
+  font-size: 1rem;
+}
+
+.btn-nova-config:hover {
+  background: #e76e00 !important;
+}
+
+.btn-nova-config:focus {
+  box-shadow: 0 0 0 2px rgba(255, 122, 0, 0.4) !important;
+}
+
+/* Formulário em grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  row-gap: 1.8rem;
+  align-items: start;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* Inputs e dropdowns */
+input[pInputText],
+p-dropdown,
+p-calendar {
+  width: 100% !important;
+  min-height: 40px !important;
+  border-radius: 6px !important;
+  border: 1px solid #d1d5db !important;
+  padding: 0.6rem!important;
+  font-size: 0.95rem !important;
+}
+
+/* Ajusta dropdown interno */
+p-dropdown .p-dropdown,
+p-calendar .p-inputtext {
+  width: 100% !important;
+}
+
+/* Footer dos diálogos */
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* Botões do diálogo */
+.btn-salvar {
+  background: #3b82f6 !important; /* azul */
+  border: none !important;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  color: #fff !important;
+}
+.btn-salvar:hover {
+  background: #2563eb !important;
+}
+
+.btn-cancelar {
+  background: #6b7280 !important; /* cinza */
+  border: none !important;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  color: #fff !important;
+}
+.btn-cancelar:hover {
+  background: #4b5563 !important;
+}
+
+/* Diálogo */
+::ng-deep .custom-dialog .p-dialog {
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35) !important;
+  background: #fff !important;
+}
+
+::ng-deep .custom-dialog .p-dialog-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1rem 1.2rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  background: #fff !important;
+  color: #111827;
+  border-radius: 12px 12px 0 0;
+}
+
+::ng-deep .custom-dialog .p-dialog-content {
+  background: #fff !important;
+  padding: 1.8rem 1.5rem;
+  border-radius: 0 0 12px 12px;
+}
+
+::ng-deep .custom-dialog .p-dialog-footer {
+  border-top: 1px solid #eee;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+/* Campos somente leitura */
+.readonly-field {
+  display: block;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f9fafb;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* Estilo dropdown */
+::ng-deep .p-dropdown-panel {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  z-index: 9999 !important;
+  min-width: 100% !important;
+}
+
+::ng-deep .p-dropdown-items-wrapper {
+  background: #ffffff !important;
+  border-radius: 6px !important;
+}
+
+::ng-deep .p-dropdown-item {
+  padding: 0.6rem 1rem !important;
+  font-size: 0.95rem !important;
+  color: #374151 !important;
+  transition: background 0.2s ease;
+}
+
+::ng-deep .p-dropdown-item:hover,
+::ng-deep .p-dropdown-item.p-highlight {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+/* KPIs */
+.kpi-card {
+  border-radius: 12px;
+  padding: 1.2rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.kpi-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+/* Escurece fundo quando abre modal */
+::ng-deep .p-dialog-mask {
+  background: rgba(0, 0, 0, 0.55) !important; /* fundo mais escuro */
+  backdrop-filter: blur(2px); /* opcional: efeito de blur */
+}
+
+/* Garante que o modal fica acima */
+::ng-deep .p-dialog {
+  z-index: 1100 !important;
+}
+
+.config-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.styled-table ::ng-deep .p-datatable-thead > tr > th {
+  font-weight: 600;
+  background: #f9fafb;
+  padding: 0.75rem;
+}
+
+.styled-table ::ng-deep .p-datatable-tbody > tr > td {
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+.badge-success {
+  background: #dcfce7;
+  color: #166534;
+}
+.badge-danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.badge-blue {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.badge-green {
+  background: #d1fae5;
+  color: #065f46;
+}
+.badge-purple {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+.online {
+  color: #16a34a;
+}
+.error {
+  color: #dc2626;
+}
+
+.truncate {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+::ng-deep .custom-dialog {
+  border-radius: 12px !important;
+  padding: 1rem;
+
+  .p-dialog-header {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #374151;
+  }
+
+  .p-confirm-dialog-message {
+    font-size: 1rem;
+    color: #4b5563;
+  }
+
+  .p-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .p-button-danger {
+    background-color: #dc2626 !important;
+    border: none !important;
+  }
+
+  .p-button-text {
+    color: #6b7280 !important;
+  }
+}
+/* Estilo do ConfirmDialog */
+::ng-deep .p-confirm-dialog {
+  border-radius: 12px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+::ng-deep .p-confirm-dialog .p-dialog-header {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid #eee;
+  color: #111827;
+}
+
+::ng-deep .p-confirm-dialog .p-confirm-dialog-message {
+  font-size: 1rem;
+  color: #374151;
+}
+
+::ng-deep .p-confirm-dialog .p-dialog-footer {
+  border-top: 1px solid #eee;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+::ng-deep .p-confirm-dialog .p-button-danger {
+  background-color: #dc2626 !important;
+  border: none !important;
+  font-weight: 600;
+}
+
+::ng-deep .p-confirm-dialog .p-button-text {
+  color: #6b7280 !important;
+  font-weight: 600;
+}
+::ng-deep .p-confirm-dialog .p-button-danger {
+  background-color: #dc2626 !important;
+  border: none !important;
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+}
+
+::ng-deep .p-confirm-dialog .p-button-text {
+  color: #6b7280 !important;
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+}

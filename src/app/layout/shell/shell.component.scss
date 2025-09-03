@@ -1,0 +1,93 @@
+
+.app-header {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 .75rem;
+  border-bottom: 1px solid #e7e9ee;
+  background: #fff;
+
+  .left { display: flex; align-items: center; gap: .5rem; }
+  .spacer { flex: 1; }
+  .right { display: flex; align-items: center; gap: 1rem; }
+
+  .menu-toggle {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 .5rem;
+    border: 1px solid #dcdfe4;
+    border-radius: .5rem;
+    background: #fff;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: .5rem;
+    border: 1px solid transparent;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover { background: #f7f8fa; }
+  }
+
+  //.partner-badge {
+  //  display: inline-flex;
+   // align-items: center;
+   // gap: .5rem;
+   // padding: .25rem .5rem;
+   // border: 1px solid #e6e8ee;
+   // border-radius: .5rem;
+  //  background: #fff;
+   // text-decoration: none;
+
+   // img {
+  //    height: 40px;   // controla altura do logo Avalara
+      //width: auto;  // mantém proporção original
+  //    width: 100px;
+   //   display: block;
+   // }
+
+   // .partner-caption {
+   //   font-size: .75rem;
+  //    color: #697386;
+  //  }
+// }
+.partner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+
+    /* remove “cara de botão” */
+    border: none;
+    border-radius: 0;        /* opcional */
+    background: transparent; /* sem fundo */
+    padding: 0;
+
+    text-decoration: none;
+    box-shadow: none;
+
+    /* não muda no hover (sem fundo/borda) */
+    &:hover { background: transparent; }
+
+    /* acessibilidade ao focar via teclado sem parecer botão */
+    &:focus-visible {
+      outline: 2px solid rgba(0,0,0,.2);
+      outline-offset: 2px;
+    }
+
+
+
+  @media (max-width: 640px) {
+    .partner-caption { display: none; }
+    .partner-badge { padding: .25rem; }
+    .partner-badge img { height: 18px; }
+  }
+}
+.avalara-logo {
+  height: 170px;  // aumenta só esse
+  width: auto;
+}
+}

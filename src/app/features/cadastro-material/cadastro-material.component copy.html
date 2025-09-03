@@ -1,0 +1,39 @@
+<div class="p-4">
+  <mat-card class="max-w-3xl mx-auto">
+    <mat-card-title>Cadastro (Material)</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="salvar()">
+        <div class="grid md:grid-cols-2 gap-4">
+          <mat-form-field appearance="fill">
+            <mat-label>Nome</mat-label>
+            <input matInput formControlName="nome" placeholder="Nome do cadastro" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>E-mail</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="email@empresa.com" />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="tipo">
+              <mat-option *ngFor="let t of tipos" [value]="t.value">{{ t.label }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill">
+            <mat-label>Data de início</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="inicio" />
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <div class="mt-6 flex gap-3 justify-end">
+          <button mat-button type="button" (click)="resetar()">Limpar</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Salvar</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

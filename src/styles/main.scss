@@ -1,0 +1,36 @@
+/* --- sempre no topo --- */
+@use '@angular/material' as mat;
+@use './base' as *;
+@use './components' as *;
+@use './layout' as *;
+@use './vendors' as *;
+@use './pages' as *;
+
+/* tema custom do Material v19 */
+$custom-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary:  mat.$azure-palette,  // pode trocar depois pelas suas cores
+    tertiary: mat.$blue-palette,
+  ),
+  density: (scale: 0),             // <-- aqui é o formato correto
+  // typography: (...)              // se/quando quiser tipografia custom
+));
+
+:root {
+  @include mat.theme($custom-theme);
+}
+
+:root {
+  /* VetorIT */
+  --vt-orange: #E1742E;
+  --vt-orange-25: rgba(225,116,46,.25);
+
+  /* Override do focus-ring do PrimeNG */
+  --p-focus-ring-color: var(--vt-orange-25);
+  /* (opcional) Puxar o “primary” do tema para o laranja VetorIT */
+  --p-primary-color: #E1742E;
+  --p-primary-500: #E1742E;
+  --p-primary-600: #d1662a;
+}
+

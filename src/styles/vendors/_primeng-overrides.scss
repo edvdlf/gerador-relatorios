@@ -1,0 +1,58 @@
+/* primeng-overrides.scss (somente overrides – NENHUM @import externo aqui)
+   Os CSS/temas do PrimeNG devem estar no angular.json (styles).
+   Exemplo no angular.json:
+     "primeng/resources/primeng.css",
+     "primeng/resources/themes/lara-light-blue/theme.css",
+     "primeicons/primeicons.css",
+     "primeflex/primeflex.css",
+     "src/styles/main.scss"
+*/
+
+/* Paleta (exemplo usando o tema Lara/Aura com CSS variables) */
+:root {
+  /* cor principal Vetor IT */
+  --primary-color: #E1742E;
+  --primary-contrast-color: #ffffff;
+  /* tons auxiliares (ajuste se quiser) */
+  --highlight-bg: rgba(225, 116, 46, 0.08);
+}
+
+/* Botões */
+.p-button {
+  border-radius: 12px;
+}
+.p-button.p-button-primary,
+.p-button.p-button-outlined:not(.p-button-secondary) {
+  /* deixa o botão principal coerente com a paleta */
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--primary-contrast-color);
+}
+
+/* Inputs */
+.p-inputtext {
+  border-radius: 10px;
+}
+
+/* Cards */
+.p-card {
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Tags */
+.p-tag {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Breadcrumb */
+.p-breadcrumb {
+  border-radius: 10px;
+}
+
+/* Ajustes de foco (acessibilidade) */
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}

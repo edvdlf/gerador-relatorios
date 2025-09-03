@@ -1,0 +1,14 @@
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--vt-bg);
+  color: var(--vt-text);
+}
+
+/* 🔧 evita bullets soltos e espaçamentos inesperados */
+ul, ol { list-style: none; margin: 0; padding: 0; }
+
+/* links base */
+a { text-decoration: none; color: inherit; }
+

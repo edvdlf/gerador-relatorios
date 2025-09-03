@@ -1,0 +1,25 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="vetorit-card">
+      <h5 class="mb-3 flex align-items-center gap-2">
+        <i class="pi pi-file-import text-vt-orange"></i>
+        Acompanhamento de tickets
+      </h5>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <app-acompanhamento-tickets-kpis
+    [kpis]="kpis()"
+    (performance)="onPerformance()"
+    (export)="onExport()">
+    >
+    </app-acompanhamento-tickets-kpis>
+  </div>
+  <div class="col-12">
+   <app-acompanhamento-tickets-filtros></app-acompanhamento-tickets-filtros>
+  </div>
+  <div class="col-12">
+   <app-acompanhamento-tickets-table></app-acompanhamento-tickets-table>
+  </div>
+</div>
